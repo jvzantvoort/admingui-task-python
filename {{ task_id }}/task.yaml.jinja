@@ -1,0 +1,22 @@
+name: {{ task_name | tojson }}
+description: {{ task_description | tojson }}
+command: exec python3 run.py
+env:
+  - PYTHONDONTWRITEBYTECODE=1
+timeout: 30m
+stages:
+  - { id: prepare, name: Prepare }
+  - { id: run,     name: Run the command }
+  - { id: report,  name: Report }
+parameters:
+  - name: COMMAND
+    label: Command
+    type: string
+    default: {{ default_command | tojson }}
+    required: true
+    description: >-
+      Command and arguments, split as a shell would but not run by a shell. Use
+      sh -c '...' for pipes or redirection.
+  - name: VERBOSE
+    label: Debug logging
+    type: bool

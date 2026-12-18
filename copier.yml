@@ -1,0 +1,27 @@
+_min_copier_version: "9.0.0"
+
+task_id:
+  type: str
+  help: Directory name for the generated admingui task
+  default: python-task
+  validator: >-
+    {% if not (task_id | regex_search('^[A-Za-z0-9][A-Za-z0-9._-]*$')) %}
+    Use letters, digits, ".", "_" and "-", starting with a letter or digit.
+    {% endif %}
+
+task_name:
+  type: str
+  help: Display name of the task
+  default: Python task
+
+task_description:
+  type: str
+  help: Short description shown by admingui
+  default: Run a command with Python logging and stages
+
+default_command:
+  type: str
+  help: Default command to run
+  default: df -h
+
+_templates_suffix: .jinja
